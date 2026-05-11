@@ -1,0 +1,7 @@
+{
+  "reports_config": {
+    "data": {
+      "primary_key": "id"
+    }
+  }
+}

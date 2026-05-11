@@ -1,0 +1,43 @@
+{
+  "sample_source": [
+    {
+      "id": 1,
+      "name": "John",
+      "age": 25,
+      "city": "Pune"
+    },
+    {
+      "id": 2,
+      "name": "Alice",
+      "age": 30,
+      "city": "Mumbai"
+    },
+    {
+      "id": 3,
+      "name": "Bob",
+      "age": 40,
+      "city": "Delhi"
+    }
+  ],
+
+  "sample_dest": [
+    {
+      "id": 1,
+      "name": "John",
+      "age": 25,
+      "city": "Pune"
+    },
+    {
+      "id": 2,
+      "name": "Alice",
+      "age": 31,
+      "city": "Mumbai"
+    },
+    {
+      "id": 4,
+      "name": "David",
+      "age": 50,
+      "city": "Chennai"
+    }
+  ]
+}

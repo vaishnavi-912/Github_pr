@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Details</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+
+<div class="page">
+
+    <a href="/stats/{{ report }}" class="compare-btn">
+        Back
+    </a>
+
+    <h1>Detailed Records</h1>
+
+    <table class="table">
+
+        <tr>
+            <th>Column</th>
+            <th>Primary Key</th>
+            <th>Source</th>
+            <th>Destination</th>
+            <th>Group</th>
+        </tr>
+
+        {% for r in records %}
+
+        <tr>
+
+            <td>{{ r.column }}</td>
+
+            <td>{{ r.primary_key }}</td>
+
+            <td class="danger-text">
+                {{ r.source }}
+            </td>
+
+            <td class="success-text">
+                {{ r.destination }}
+            </td>
+
+            <td>{{ r.group_number }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>

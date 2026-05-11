@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Statistics</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+
+<div class="page">
+
+    <h1>Statistics Report</h1>
+
+    <div class="stats-grid">
+
+        <a href="/details?type=source&report={{ selected }}">
+            <div class="stat-card neutral">
+                <h3>{{ result.source }}</h3>
+                <p>Source Records</p>
+            </div>
+        </a>
+
+        <a href="/details?type=dest&report={{ selected }}">
+            <div class="stat-card neutral">
+                <h3>{{ result.dest }}</h3>
+                <p>Destination Records</p>
+            </div>
+        </a>
+
+        <a href="/details?type=common&report={{ selected }}">
+            <div class="stat-card warning">
+                <h3>{{ result.common }}</h3>
+                <p>Common IDs</p>
+            </div>
+        </a>
+
+        <a href="/details?type=passed&report={{ selected }}">
+            <div class="stat-card success">
+                <h3>{{ result.passed }}</h3>
+                <p>Passed</p>
+            </div>
+        </a>
+
+        <a href="/details?type=failed&report={{ selected }}">
+            <div class="stat-card danger">
+                <h3>{{ result.failed }}</h3>
+                <p>Failed</p>
+            </div>
+        </a>
+
+    </div>
+
+    <div class="column-section">
+
+        <h2>Column Mismatches</h2>
+
+        <div class="column-grid">
+
+            {% for col, val in result.column_mismatches.items() %}
+
+            <a href="/column-details?report={{ selected }}&column={{ col }}">
+
+                <div class="column-card">
+
+                    <h3>{{ val }}</h3>
+                    <p>{{ col }}</p>
+
+                </div>
+
+            </a>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
